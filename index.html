@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TrustHub - متجر التطبيقات</title>
+  <style>
+    /* Reset بسيط */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #0058a3; /* أزرق إيكيا */
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    header {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #ffd500; /* أصفر إيكيا */
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+      letter-spacing: 3px;
+      user-select: none;
+    }
+
+    /* شريط التصنيفات */
+    #categories {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .category-btn {
+      background: #ffd500;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 700;
+      color: #0058a3;
+      transition: background 0.3s ease, color 0.3s ease;
+      user-select: none;
+      box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+    }
+
+    .category-btn:hover {
+      background: #fff07a;
+    }
+
+    .category-btn.active {
+      background: #003f7d;
+      color: #ffd500;
+      box-shadow: 0 0 12px #ffd500;
+    }
+
+    /* التطبيقات */
+    #app-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .app-card {
+      background: #003f7d;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px #ffd500aa;
+    }
+
+    .app-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      object-fit: cover;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+    }
+
+    .app-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+      color: #ffd500;
+      user-select: none;
+    }
+
+    .app-desc {
+      font-size: 0.9rem;
+      text-align: center;
+      color: #eee;
+      margin-bottom: 15px;
+      min-height: 48px;
+    }
+
+    .download-btn {
+      background: #ffd500;
+      color: #0058a3;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s ease;
+      user-select: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .download-btn:hover {
+      background: #fff07a;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      #categories {
+        gap: 10px;
+      }
+
+      .app-card {
+        padding: 10px;
+      }
+
+      .app-icon {
+        width: 60px;
+        height: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TrustHub</h1>
+  </header>
+
+  <nav id="categories">
+    <button class="category-btn active" data-category="all">الكل</button>
+    <button class="category-btn" data-category="social">التواصل الاجتماعي</button>
+    <button class="category-btn" data-category="games">الألعاب</button>
+    <button class="category-btn" data-category="productivity">الإنتاجية</button>
+    <button class="category-btn" data-category="entertainment">الترفيه</button>
+    <button class="category-btn" data-category="ai">الذكاء الاصطناعي</button>
+  </nav>
+
+  <main id="app-list">
+    <!-- التطبيقات تظهر هنا بواسطة JS -->
+  </main>
+
+  <script>
+    // بيانات التطبيقات (حقيقية وروابط أصلية)
+    const apps = [
+      {
+        name: "Facebook",
+        desc: "تطبيق التواصل الاجتماعي الأشهر.",
+        category: "social",
+        icon: "https://cdn-icons-png.flaticon.com/512/124/124010.png",
+        url: "https://www.facebook.com/mobile/"
+      },
+      {
+        name: "WhatsApp",
+        desc: "تطبيق المراسلة الفورية المفضل.",
+        category: "social",
+        icon: "https://cdn-icons-png.flaticon.com/512/733/733585.png",
+        url: "https://www.whatsapp.com/download/"
+      },
+      {
+        name: "Instagram",
+        desc: "شارك صورك وفيديوهاتك مع العالم.",
+        category: "social",
+        icon: "https://cdn-icons-png.flaticon.com/512/2111/2111463.png",
+        url: "https://www.instagram.com/download/"
+      },
+      {
+        name: "Telegram",
+        desc: "محادثات سريعة وآمنة.",
+        category: "social",
+        icon: "https://cdn-icons-png.flaticon.com/512/2111/2111646.png",
+        url: "https://telegram.org/apps"
+      },
+      {
+        name: "TikTok",
+        desc: "مقاطع الفيديو القصيرة المشهورة.",
+        category: "entertainment",
+        icon: "https://cdn-icons-png.flaticon.com/512/3046/3046123.png",
+        url: "https://www.tiktok.com/download"
+      },
+      {
+        name: "Netflix",
+        desc: "شاهد أفضل الأفلام والمسلسلات.",
+        category: "entertainment",
+        icon: "https://cdn-icons-png.flaticon.com/512/732/732228.png",
+        url: "https://www.netflix.com/download"
+      },
+      {
+        name: "DeepL Translator",
+        desc: "ترجمة احترافية مدعومة بالذكاء الاصطناعي.",
+        category: "ai",
+        icon: "https://static.deepl.com/img/logo/DeepL_Logo_Icon.svg",
+        url: "https://www.deepl.com/app/"
+      },
+      {
+        name: "ChatGPT",
+        desc: "الدردشة الذكية من OpenAI.",
+        category: "ai",
+        icon: "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
+        url: "https://chat.openai.com/"
+      },
+      {
+        name: "Google Keep",
+        desc: "تدوين الملاحظات وتنظيم الأفكار.",
+        category: "productivity",
+        icon: "https://cdn-icons-png.flaticon.com/512/888/888843.png",
+        url: "https://keep.google.com/"
+      },
+      {
+        name: "Trello",
+        desc: "إدارة المشاريع بسهولة.",
+        category: "productivity",
+        icon: "https://cdn-icons-png.flaticon.com/512/5968/5968866.png",
+        url: "https://trello.com/"
+      },
+      {
+        name: "Subway Surfers",
+        desc: "لعبة الجري اللا نهاية.",
+        category: "games",
+        icon: "https://cdn-icons-png.flaticon.com/512/186/186982.png",
+        url: "https://www.kiloo.com/games/subway-surfers/"
+      },
+      {
+        name: "Among Us",
+        desc: "لعبة الجماعية الممتعة.",
+        category: "games",
+        icon: "https://cdn-icons-png.flaticon.com/512/6747/6747596.png",
+        url: "https://innersloth.com/gameAmongUs.php"
+      },
+      {
+        name: "Spotify",
+        desc: "استمع للموسيقى والبودكاست.",
+        category: "entertainment",
+        icon: "https://cdn-icons-png.flaticon.com/512/174/174872.png",
+        url: "https://www.spotify.com/download"
+      }
+    ];
+
+    const appListEl = document.getElementById('app-list');
+    const categoryBtns = document.querySelectorAll('.category-btn');
+
+    // دالة لعرض التطبيقات حسب التصنيف
+    function displayApps(category) {
+      appListEl.innerHTML = '';
+
+      const filteredApps = category === 'all'
+        ? apps
+        : apps.filter(app => app.category === category);
+
+      if(filteredApps.length === 0){
+        appListEl.innerHTML = `<p style="text-align:center; color:#ffd500; font-weight:700;">لا توجد تطبيقات في هذا التصنيف.</p>`;
+        return;
+      }
+
+      filteredApps.forEach(app => {
+        const appCard = document.createElement('div');
+        appCard.classList.add('app-card');
+
+        appCard.innerHTML = `
+          <img src="${app.icon}" alt="${app.name}" class="app-icon" loading="lazy" />
+          <div class="app-name">${app.name}</div>
+          <div class="app-desc">${app.desc}</div>
+          <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="download-btn">تحميل</a>
+        `;
+
+        appListEl.appendChild(appCard);
+      });
+    }
+
+    // أحداث تغيير التصنيف
+    categoryBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        displayApps(btn.getAttribute('data-category'));
+      });
+    });
+
+    // عرض الكل افتراضياً
+    displayApps('all');
+  </script>
+</body>
+</html>
